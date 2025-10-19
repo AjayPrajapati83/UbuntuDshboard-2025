@@ -1,0 +1,274 @@
+/* Tailwind CSS directives - processed by PostCSS */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-gray-200;
+  }
+  
+  body {
+    @apply bg-gradient-to-br from-slate-50 via-orange-50 to-purple-50 font-ubuntu antialiased;
+    background-attachment: fixed;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/70 backdrop-blur-md border border-white/20 shadow-xl;
+  }
+  
+  .gradient-text {
+    @apply bg-gradient-to-r from-ubuntu-600 via-cosmic-600 to-purple-600 bg-clip-text text-transparent;
+  }
+  
+  .cosmic-gradient {
+    @apply bg-gradient-to-r from-ubuntu-500 via-cosmic-500 to-purple-500;
+  }
+  
+  .hover-lift {
+    @apply transition-all duration-300 hover:transform hover:-translate-y-1 hover:shadow-lg;
+  }
+  
+  .animate-glow {
+    animation: glow 2s ease-in-out infinite alternate;
+  }
+  
+  @keyframes glow {
+    from {
+      box-shadow: 0 0 20px rgba(233, 84, 32, 0.3);
+    }
+    to {
+      box-shadow: 0 0 30px rgba(233, 84, 32, 0.6), 0 0 40px rgba(99, 102, 241, 0.3);
+    }
+  }
+  
+  .event-card {
+    @apply glass-card rounded-xl p-6 hover-lift border-l-4;
+  }
+  
+  .event-card.flagship {
+    @apply border-l-ubuntu-500 bg-gradient-to-r from-ubuntu-50/80 to-white/70;
+  }
+  
+  .event-card.large {
+    @apply border-l-cosmic-500 bg-gradient-to-r from-cosmic-50/80 to-white/70;
+  }
+  
+  .event-card.small {
+    @apply border-l-purple-500 bg-gradient-to-r from-purple-50/80 to-white/70;
+  }
+  
+  .leaderboard-card {
+    @apply glass-card rounded-lg p-4 hover-lift transition-all duration-300;
+  }
+  
+  .leaderboard-card.rank-1 {
+    @apply bg-gradient-to-r from-yellow-100/80 to-amber-50/80 border-yellow-400;
+  }
+  
+  .leaderboard-card.rank-2 {
+    @apply bg-gradient-to-r from-gray-100/80 to-slate-50/80 border-gray-400;
+  }
+  
+  .leaderboard-card.rank-3 {
+    @apply bg-gradient-to-r from-orange-100/80 to-amber-50/80 border-orange-400;
+  }
+}
+
+@layer utilities {
+  .animate-fade-in {
+    animation: fadeIn 0.8s ease-out forwards;
+  }
+  
+  .animate-slide-up {
+    animation: slideUp 0.6s ease-out forwards;
+  }
+  
+  .animate-scale-in {
+    animation: scaleIn 0.5s ease-out forwards;
+  }
+  
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+  
+  .animate-shake {
+    animation: shake 0.5s ease-in-out;
+  }
+  
+  .animate-glow {
+    animation: glow 2s ease-in-out infinite alternate;
+  }
+  
+  .animate-bounce-slow {
+    animation: bounceSlow 2s ease-in-out infinite;
+  }
+  
+  .animate-text-shimmer {
+    animation: textShimmer 3s ease-in-out infinite;
+  }
+
+  /* Mobile-specific utilities */
+  .mobile-touch-button {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+    touch-action: manipulation;
+  }
+
+  /* Ensure icons are visible on mobile */
+  .mobile-icon {
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: none;
+  }
+
+  /* Enhanced mobile button feedback */
+  @media (hover: none) and (pointer: coarse) {
+    button:active {
+      transform: scale(0.98) !important;
+      transition: transform 0.1s ease-out !important;
+    }
+    
+    .group:active .mobile-icon {
+      color: rgba(233, 84, 32, 0.8) !important;
+    }
+  }
+
+  /* Ensure shimmer effect works on mobile */
+  @media (max-width: 768px) {
+    .group-hover\\:translate-x-full {
+      animation: mobileShimmer 2s ease-in-out infinite;
+    }
+  }
+
+  @keyframes mobileShimmer {
+    0% {
+      transform: translateX(-100%) skewX(-12deg);
+    }
+    50% {
+      transform: translateX(100%) skewX(-12deg);
+    }
+    100% {
+      transform: translateX(-100%) skewX(-12deg);
+    }
+  }
+
+  /* Enhanced logo styling */
+  .logo-container {
+    position: relative;
+  }
+
+  .logo-container::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: inherit;
+    padding: 2px;
+    background: linear-gradient(45deg, rgba(233, 84, 32, 0.3), rgba(99, 102, 241, 0.3), rgba(147, 51, 234, 0.3));
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: xor;
+    -webkit-mask-composite: xor;
+    animation: logoGlow 3s ease-in-out infinite alternate;
+  }
+
+  @keyframes logoGlow {
+    0% {
+      opacity: 0.3;
+      filter: blur(1px);
+    }
+    100% {
+      opacity: 0.7;
+      filter: blur(2px);
+    }
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-5px);
+  }
+  75% {
+    transform: translateX(5px);
+  }
+}
+
+@keyframes glow {
+  from {
+    text-shadow: 0 0 5px rgba(233, 84, 32, 0.5), 0 0 10px rgba(233, 84, 32, 0.3);
+  }
+  to {
+    text-shadow: 0 0 10px rgba(233, 84, 32, 0.8), 0 0 20px rgba(233, 84, 32, 0.5), 0 0 30px rgba(233, 84, 32, 0.3);
+  }
+}
+
+@keyframes bounceSlow {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes textShimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
